@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Cormorant+Garamond&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+background:#efeae2;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+font-family:'Cormorant Garamond', serif;
+}
+
+/* ✉️ SOBRE REALISTA */
+
+.envelope{
+width:340px;
+height:220px;
+position:relative;
+cursor:pointer;
+}
+
+/* CUERPO DEL SOBRE */
+
+.envelopeBase{
+position:absolute;
+width:100%;
+height:100%;
+background:#f3e8d8;
+border-radius:6px;
+box-shadow:0 15px 35px rgba(0,0,0,.25);
+}
+
+/* PESTAÑA */
+
+.flap{
+position:absolute;
+top:0;
+width:100%;
+height:120px;
+background:#e9dcc8;
+clip-path:polygon(0 0,100% 0,50% 100%);
+}
+
+/* SOMBRA INTERNA DEL DOBLEZ */
+
+.flap:after{
+content:"";
+position:absolute;
+bottom:0;
+width:100%;
+height:20px;
+background:linear-gradient(to bottom,rgba(0,0,0,0.15),transparent);
+}
+
+/* SELLO DE CERA ❤️ */
+
+.wax{
+position:absolute;
+top:92px;
+left:50%;
+transform:translateX(-50%);
+width:78px;
+height:70px;
+background:radial-gradient(circle at 30% 30%,#ff4d4d,#8b0000);
+clip-path:path("M39 0 C60 0 78 15 78 35 C78 55 60 70 39 70 C18 70 0 55 0 35 C0 15 18 0 39 0 Z");
+box-shadow:
+inset -4px -6px 10px rgba(0,0,0,.4),
+inset 4px 4px 10px rgba(255,255,255,.3),
+0 4px 10px rgba(0,0,0,.3);
+}
+
+/* POSTAL */
+
+.postal{
+display:none;
+position:absolute;
+width:92%;
+max-width:700px;
+height:60vh;
+background:#f6efe5;
+border:18px solid transparent;
+border-image:repeating-linear-gradient(45deg,#d66 0 15px,#fff 15px 30px) 30;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.postal h2{
+position:absolute;
+top:18px;
+left:30px;
+font-family:'Playfair Display', serif;
+color:#c33;
+}
+
+.names{
+position:absolute;
+right:40px;
+bottom:120px;
+font-size:22px;
+color:#b33;
+}
+
+.open{
+position:absolute;
+bottom:30px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+padding:12px 26px;
+border-radius:30px;
+cursor:pointer;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:translateX(-50%) scale(1);}
+50%{transform:translateX(-50%) scale(1.08);}
+100%{transform:translateX(-50%) scale(1);}
+}
+
+/* CARTA (NO CAMBIADA) */
+
+.letter{
+display:none;
+position:absolute;
+width:92%;
+max-width:480px;
+height:85vh;
+background:#fffdf8;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+border-radius:20px;
+padding:70px 25px 40px;
+box-sizing:border-box;
+}
+
+.letter:before{
+content:"";
+position:absolute;
+top:15px;
+bottom:15px;
+left:15px;
+right:15px;
+border:3px solid #c33;
+border-radius:20px;
+pointer-events:none;
+}
+
+.scroll{
+height:100%;
+overflow:auto;
+position:relative;
+}
+
+.scrollHint{
+position:absolute;
+top:10px;
+left:50%;
+transform:translateX(-50%);
+background:rgba(255,255,255,0.95);
+padding:6px 16px;
+border-radius:20px;
+font-size:13px;
+animation:float 1.5s infinite;
+}
+
+@keyframes float{
+0%{transform:translate(-50%,0);}
+50%{transform:translate(-50%,6px);}
+100%{transform:translate(-50%,0);}
+}
+
+h1{
+font-family:'Playfair Display', serif;
+text-align:center;
+margin-top:0;
+}
+
+.subtitle{
+font-size:14px;
+text-align:center;
+margin-bottom:20px;
+}
+
+.text{
+font-family:'Great Vibes', cursive;
+font-size:22px;
+line-height:1.6;
+text-align:center;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:12px;
+border:1px solid #444;
+background:white;
+font-family:'Cormorant Garamond', serif;
+font-size:16px;
+}
+
+.footer{
+font-size:12px;
+text-align:center;
+margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ✉️ SOBRE -->
+<div class="envelope" onclick="openPostal()">
+<div class="envelopeBase"></div>
+<div class="flap"></div>
+<div class="wax"></div>
+</div>
+
+<!-- POSTAL -->
+<div class="postal" id="postal">
+
+<h2>Happy Valentine’s Day</h2>
+
+<div class="names">
+to: David<br>
+from: Sofía
+</div>
+
+<div class="open" onclick="openLetter()">da clic 💌</div>
+
+</div>
+
+<!-- CARTA -->
+<div class="letter" id="letter">
+
+<div class="scroll" id="scrollArea">
+
+<div class="scrollHint" id="scrollHint">↓ scroll to read the letter ↓</div>
+
+<h1>Seven Beautiful Valentines — and Counting</h1>
+
+<div class="subtitle">
+Almost seven years together… and our anniversary is just around the corner this October.
+</div>
+
+<div class="text">
+Thank you for being such an incredible boyfriend — and my future husband.<br><br>
+Every Valentine’s Day with you has been wonderful in its own way, and I know we still have so many more ahead of us.<br><br>
+I can’t wait until we get to celebrate it in person.<br><br>
+Would you like to be my Valentine on a beautiful date?
+</div>
+
+<button onclick="date1()">Sunday, February 15, 2026 — 10:00 a.m.</button>
+<button onclick="date2()">Monday, February 16, 2026 — 10:00 a.m.</button>
+
+<div class="footer">
+Please click the date that works best for you to officially confirm our plans.
+</div>
+
+</div>
+</div>
+
+<script>
+
+function openPostal(){
+document.querySelector(".envelope").style.display="none";
+postal.style.display="block";
+}
+
+function openLetter(){
+postal.style.display="none";
+letter.style.display="block";
+}
+
+function date1(){
+window.location.href="https://wa.me/?text=Our%20date%20is%20officially%20confirmed%20for%20Sunday%20February%2015%20at%2010:00%20a.m.%20❤️";
+}
+
+function date2(){
+window.location.href="https://wa.me/?text=Our%20date%20is%20officially%20confirmed%20for%20Monday%20February%2016%20at%2010:00%20a.m.%20❤️";
+}
+
+scrollArea.addEventListener("scroll",()=>{
+scrollHint.style.display="none";
+});
+
+</script>
+
+</body>
+</html>
